@@ -25,7 +25,6 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
-import se.kodhast.reseapoteket.R
 import se.kodhast.reseapoteket.testing.captureLightAndDark
 import se.kodhast.reseapoteket.testing.captureScreenLightAndDark
 import se.kodhast.reseapoteket.testing.clickWithoutRipple
@@ -41,6 +40,7 @@ import se.kodhast.ui.components.Confetti
 import se.kodhast.ui.components.ConfirmDialog
 import se.kodhast.ui.components.ItemRow
 import se.kodhast.ui.components.QuantityStepper
+import se.kodhast.ui.components.R as UiR
 import se.kodhast.ui.components.SwipeToHide
 import se.kodhast.ui.components.UNDO_MILLIS
 import se.kodhast.ui.components.UndoRequest
@@ -55,8 +55,8 @@ class OverlayScreenshotTest {
     val rule = createComposeRule()
 
     private val menu = listOf(
-        AppMenuItem("Arkivera", {}, R.drawable.ic_archive),
-        AppMenuItem("Radera", {}, R.drawable.ic_delete, destructive = true)
+        AppMenuItem("Arkivera", {}, UiR.drawable.ic_archive),
+        AppMenuItem("Radera", {}, UiR.drawable.ic_delete, destructive = true)
     )
 
     @Test

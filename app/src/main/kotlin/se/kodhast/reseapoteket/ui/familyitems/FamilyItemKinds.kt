@@ -7,6 +7,7 @@ import se.kodhast.reseapoteket.core.model.FamilyItem
 import se.kodhast.reseapoteket.core.model.FamilyItemCategory
 import se.kodhast.reseapoteket.core.model.ItemUnit
 import se.kodhast.reseapoteket.core.model.QuantityRule
+import se.kodhast.ui.components.R as UiR
 
 /** Kategorins namn i listan och formuläret (FAM-1). */
 @StringRes
@@ -21,7 +22,7 @@ fun FamilyItemCategory.label(): Int = when (this) {
 fun FamilyItemCategory.icon(): Int = when (this) {
     FamilyItemCategory.CREAM -> R.drawable.ic_cream
     FamilyItemCategory.HYGIENE -> R.drawable.ic_hygiene
-    FamilyItemCategory.OTHER -> R.drawable.ic_box
+    FamilyItemCategory.OTHER -> UiR.drawable.ic_box
 }
 
 /**

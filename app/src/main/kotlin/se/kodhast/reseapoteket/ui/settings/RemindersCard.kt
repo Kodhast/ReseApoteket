@@ -32,6 +32,7 @@ import se.kodhast.ui.components.ItemRow
 import se.kodhast.ui.components.LabeledGroup
 import se.kodhast.ui.components.NoticeBanner
 import se.kodhast.ui.components.QuantityStepper
+import se.kodhast.ui.components.R as UiR
 import se.kodhast.ui.components.SwitchRow
 import se.kodhast.ui.components.TimeField
 import se.kodhast.ui.components.ValueTile
@@ -88,7 +89,7 @@ fun RemindersCard(
         if (!notificationsAllowed) {
             NoticeBanner(
                 stringResource(R.string.reminders_blocked),
-                R.drawable.ic_notifications_off,
+                UiR.drawable.ic_notifications_off,
                 onOpenNotificationSettings,
                 onClickLabel = stringResource(R.string.reminders_enable),
                 detail = stringResource(R.string.reminders_blocked_note)

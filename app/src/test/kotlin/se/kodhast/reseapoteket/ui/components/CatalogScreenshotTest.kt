@@ -18,7 +18,6 @@ import kotlinx.datetime.LocalTime
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
-import se.kodhast.reseapoteket.R
 import se.kodhast.reseapoteket.core.model.DoseSchedule
 import se.kodhast.reseapoteket.core.model.QuantityRule
 import se.kodhast.reseapoteket.testing.captureLightAndDark
@@ -53,6 +52,7 @@ import se.kodhast.ui.components.ItemRow
 import se.kodhast.ui.components.LabeledGroup
 import se.kodhast.ui.components.PausableRow
 import se.kodhast.ui.components.QuantityStepper
+import se.kodhast.ui.components.R as UiR
 import se.kodhast.ui.components.SectionHeader
 import se.kodhast.ui.components.Suggestion
 import se.kodhast.ui.components.SuggestionField
@@ -95,9 +95,9 @@ class CatalogScreenshotTest {
         captureLightAndDark("AppIconButton_varianter") {
             Sheet {
                 Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
-                    AppIconButton(R.drawable.ic_arrow_back, "Tillbaka", {}, variant = IconButtonVariant.Tonal)
-                    AppIconButton(R.drawable.ic_more_vert, "Fler val", {})
-                    AppIconButton(R.drawable.ic_add, "Lägg till", {}, variant = IconButtonVariant.Tonal, enabled = false)
+                    AppIconButton(UiR.drawable.ic_arrow_back, "Tillbaka", {}, variant = IconButtonVariant.Tonal)
+                    AppIconButton(UiR.drawable.ic_more_vert, "Fler val", {})
+                    AppIconButton(UiR.drawable.ic_add, "Lägg till", {}, variant = IconButtonVariant.Tonal, enabled = false)
                 }
             }
         }
@@ -114,7 +114,7 @@ class CatalogScreenshotTest {
         captureLightAndDark("ApotekCard_rader") {
             Sheet {
                 AppCard {
-                    SectionHeader("Mediciner", icon = R.drawable.ic_medication, count = "4 / 5")
+                    SectionHeader("Mediciner", icon = UiR.drawable.ic_medication, count = "4 / 5")
                     ItemRow("Enalapril 10 mg", subtitle = "18 tabletter · 2 kartor")
                     AppDivider()
                     ItemRow("Levaxin 50 µg", subtitle = "9 tabletter · 1 karta")
@@ -151,8 +151,8 @@ class CatalogScreenshotTest {
         }
         captureLightAndDark("SectionHeader_toner") {
             Sheet {
-                SectionHeader("Mediciner", icon = R.drawable.ic_medication, count = "4 / 5")
-                SectionHeader("Kosttillskott", icon = R.drawable.ic_eco, count = "2", tone = Tone.Green)
+                SectionHeader("Mediciner", icon = UiR.drawable.ic_medication, count = "4 / 5")
+                SectionHeader("Kosttillskott", icon = UiR.drawable.ic_eco, count = "2", tone = Tone.Green)
                 SectionHeader("Övrigt", count = "3", tone = Tone.Blue)
             }
         }
@@ -178,7 +178,7 @@ class CatalogScreenshotTest {
             }
         }
         captureLightAndDark("InfoPill_ikon_klickbar") {
-            Sheet { InfoPill("Räkna om", tone = Tone.Blue, icon = R.drawable.ic_refresh, onClick = {}) }
+            Sheet { InfoPill("Räkna om", tone = Tone.Blue, icon = UiR.drawable.ic_refresh, onClick = {}) }
         }
         captureLightAndDark("PersonAvatar_farger") {
             Sheet {
@@ -356,13 +356,13 @@ class CatalogScreenshotTest {
             Box(Modifier.background(MaterialTheme.colorScheme.background).padding(Spacing.l)) {
                 AppFloatingToolbar(
                     listOf(
-                        ToolbarItem("Resor", R.drawable.ic_luggage),
-                        ToolbarItem("Personer", R.drawable.ic_person),
-                        ToolbarItem("Gemensamt", R.drawable.ic_family_items)
+                        ToolbarItem("Resor", UiR.drawable.ic_luggage),
+                        ToolbarItem("Personer", UiR.drawable.ic_person),
+                        ToolbarItem("Gemensamt", UiR.drawable.ic_family_items)
                     ),
                     selectedIndex = 0,
                     onSelect = {},
-                    action = ToolbarAction("Lägg till", R.drawable.ic_add, emptyList())
+                    action = ToolbarAction("Lägg till", UiR.drawable.ic_add, emptyList())
                 )
             }
         }

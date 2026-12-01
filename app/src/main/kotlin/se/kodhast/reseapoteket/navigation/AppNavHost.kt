@@ -7,6 +7,7 @@ import androidx.navigation3.runtime.NavEntry
 import se.kodhast.reseapoteket.R
 import se.kodhast.ui.common.SyncUiState
 import se.kodhast.ui.components.AppMenuItem
+import se.kodhast.ui.components.R as UiR
 import se.kodhast.ui.components.ToolbarAction
 import se.kodhast.ui.components.ToolbarItem
 import se.kodhast.ui.navigation.AppNavHost as LibraryNavHost
@@ -35,7 +36,7 @@ fun AppNavHost(
         modifier = modifier,
         sync = sync,
         onSyncErrorShown = onSyncErrorShown,
-        action = onAdd?.let { ToolbarAction(addLabel, R.drawable.ic_add, addMenu(it)) },
+        action = onAdd?.let { ToolbarAction(addLabel, UiR.drawable.ic_add, addMenu(it)) },
         account = account
     )
 }
@@ -47,7 +48,7 @@ private fun addMenu(onPick: (AddChoice) -> Unit): List<AppMenuItem> = AddChoice.
 /** Verktygsradens flikar, i samma ordning som [TOP_LEVEL]. */
 @Composable
 private fun toolbarItems(): List<ToolbarItem> = listOf(
-    ToolbarItem(stringResource(R.string.tab_trips), R.drawable.ic_luggage),
-    ToolbarItem(stringResource(R.string.tab_persons), R.drawable.ic_person),
-    ToolbarItem(stringResource(R.string.tab_family_items), R.drawable.ic_family_items)
+    ToolbarItem(stringResource(R.string.tab_trips), UiR.drawable.ic_luggage),
+    ToolbarItem(stringResource(R.string.tab_persons), UiR.drawable.ic_person),
+    ToolbarItem(stringResource(R.string.tab_family_items), UiR.drawable.ic_family_items)
 )

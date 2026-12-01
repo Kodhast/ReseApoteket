@@ -13,6 +13,7 @@ import se.kodhast.reseapoteket.ui.auth.AuthEvent
 import se.kodhast.reseapoteket.ui.auth.AuthUiState
 import se.kodhast.reseapoteket.ui.auth.AuthViewModel
 import se.kodhast.ui.components.AuthGateHost
+import se.kodhast.ui.components.R as UiR
 import se.kodhast.ui.components.SignInScreen
 import se.kodhast.ui.components.UpdateRequiredScreen
 
@@ -44,7 +45,7 @@ fun AppRootContent(
         gate = state.gate,
         signIn = {
             SignInScreen(
-                appIcon = R.drawable.ic_luggage,
+                appIcon = UiR.drawable.ic_luggage,
                 appName = stringResource(R.string.app_name),
                 welcome = stringResource(R.string.sign_in_welcome),
                 note = stringResource(R.string.sign_in_note),

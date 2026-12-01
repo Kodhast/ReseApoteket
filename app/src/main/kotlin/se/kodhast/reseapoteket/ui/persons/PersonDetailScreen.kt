@@ -48,6 +48,7 @@ import se.kodhast.ui.components.DeleteConfirmDialog
 import se.kodhast.ui.components.DetailHeader
 import se.kodhast.ui.components.EntityDetailScreen
 import se.kodhast.ui.components.IconButtonVariant
+import se.kodhast.ui.components.R as UiR
 import se.kodhast.ui.components.SectionFoldout
 import se.kodhast.ui.components.SwipeToDelete
 import se.kodhast.ui.theme.AppTheme
@@ -141,9 +142,9 @@ fun PersonDetailContent(
         menu = {
             // Arkiverad står personen kvar här med "Återställ" – inget behöver ångras (PER-3).
             if (it.person.archived) {
-                listOf(AppMenuItem(restore, { onEvent(PersonDetailEvent.SetArchived(false)) }, R.drawable.ic_unarchive))
+                listOf(AppMenuItem(restore, { onEvent(PersonDetailEvent.SetArchived(false)) }, UiR.drawable.ic_unarchive))
             } else {
-                listOf(AppMenuItem(archive, { onEvent(PersonDetailEvent.SetArchived(true)) }, R.drawable.ic_archive))
+                listOf(AppMenuItem(archive, { onEvent(PersonDetailEvent.SetArchived(true)) }, UiR.drawable.ic_archive))
             }
         },
         onRetry = { onEvent(PersonDetailEvent.Retry) },
@@ -175,7 +176,7 @@ private fun RegimenSection(config: RegimenKindConfig, regimens: List<Regimen>, o
             icon = config.icon,
             count = regimens.size.toString(),
             tone = config.tone,
-            trailing = { AppIconButton(R.drawable.ic_add, stringResource(config.add), onAdd, variant = IconButtonVariant.Tonal, tone = config.tone) },
+            trailing = { AppIconButton(UiR.drawable.ic_add, stringResource(config.add), onAdd, variant = IconButtonVariant.Tonal, tone = config.tone) },
             emptyText = stringResource(config.none).takeIf { regimens.isEmpty() }
         ) {
             regimens.forEachIndexed { index, regimen ->

@@ -52,6 +52,7 @@ import se.kodhast.ui.components.ListArchive
 import se.kodhast.ui.components.ListGroup
 import se.kodhast.ui.components.ListSubgroup
 import se.kodhast.ui.components.PillRow
+import se.kodhast.ui.components.R as UiR
 import se.kodhast.ui.components.SwipeToHide
 import se.kodhast.ui.components.collectAsListArchive
 import se.kodhast.ui.theme.Spacing
@@ -123,10 +124,10 @@ fun PackingListContent(
             title = header?.trip?.name.orEmpty(),
             state = state,
             empty = EmptyContent(
-                icon = R.drawable.ic_luggage,
+                icon = UiR.drawable.ic_luggage,
                 title = stringResource(R.string.packing_empty_title),
                 message = stringResource(R.string.packing_empty_message),
-                actions = listOf(EmptyAction(stringResource(R.string.packing_recount), { onEvent(PackingListEvent.AskRecount) }, R.drawable.ic_refresh))
+                actions = listOf(EmptyAction(stringResource(R.string.packing_recount), { onEvent(PackingListEvent.AskRecount) }, UiR.drawable.ic_refresh))
             ),
             add = null,
             key = { it.item.id },
@@ -137,7 +138,7 @@ fun PackingListContent(
                 showToggle = hiddenCount > 0 || archive.showing,
                 showLabel = stringResource(R.string.packing_show_hidden_format, hiddenCount),
                 hideLabel = stringResource(R.string.packing_hide_hidden),
-                toggleIcon = R.drawable.ic_visibility_off
+                toggleIcon = UiR.drawable.ic_visibility_off
             ),
             groups = sections,
             // Utan resa (inte läst än, eller finns inte) finns inget att räkna om eller dölja.
@@ -145,8 +146,8 @@ fun PackingListContent(
                 emptyList()
             } else {
                 listOf(
-                    AppMenuItem(stringResource(R.string.packing_recount), { onEvent(PackingListEvent.AskRecount) }, R.drawable.ic_refresh),
-                    AppMenuItem(stringResource(R.string.packing_hide_checked), { onEvent(PackingListEvent.HideChecked) }, R.drawable.ic_visibility_off)
+                    AppMenuItem(stringResource(R.string.packing_recount), { onEvent(PackingListEvent.AskRecount) }, UiR.drawable.ic_refresh),
+                    AppMenuItem(stringResource(R.string.packing_hide_checked), { onEvent(PackingListEvent.HideChecked) }, UiR.drawable.ic_visibility_off)
                 )
             },
             subtitle = header?.let { subtitle(it) },
@@ -155,7 +156,7 @@ fun PackingListContent(
                 // Utan resa (inte läst än, eller finns inte) finns inget att ändra.
                 header?.let { h ->
                     AvatarStack(h.travellers.map { StackedAvatar(it.emoji, AppColors.person(it.colorHex), it.name) })
-                    AppIconButton(R.drawable.ic_edit, stringResource(R.string.trip_edit), onEditTrip)
+                    AppIconButton(UiR.drawable.ic_edit, stringResource(R.string.trip_edit), onEditTrip)
                 }
             },
             header = header?.let {
@@ -204,12 +205,12 @@ private fun packingGroups(progress: Map<PackingGroup, PackingProgress>, collapse
     fun fold(group: PackingGroup?) = GroupFold(group !in collapsed) { event(PackingListEvent.ToggleGroup(group)) }
 
     @Composable
-    fun add(section: PackingSection) = GroupAction(R.drawable.ic_add, stringResource(R.string.add_to_format, sectionName(section))) { event(PackingListEvent.Add(section)) }
-    val medicines = ListGroup(stringResource(R.string.packing_medicines), R.drawable.ic_medication, Tone.Primary, count(PackingGroup.MEDICINE), action = add(PackingSection.MEDICINE), fold = fold(PackingGroup.MEDICINE), emptyText = emptyText)
-    val supplements = ListGroup(stringResource(R.string.packing_supplements), R.drawable.ic_eco, Tone.Green, count(PackingGroup.SUPPLEMENT), action = add(PackingSection.SUPPLEMENT), fold = fold(PackingGroup.SUPPLEMENT), emptyText = emptyText)
-    val other = ListGroup(stringResource(R.string.packing_other), R.drawable.ic_box, Tone.Blue, count(PackingGroup.FAMILY), columns = 2, action = add(PackingSection.FAMILY), fold = fold(PackingGroup.FAMILY), emptyText = emptyText)
-    val travelDay = ListGroup(stringResource(R.string.packing_travel_day), R.drawable.ic_sun, Tone.Primary, count(PackingGroup.TRAVEL_DAY), fold = fold(PackingGroup.TRAVEL_DAY))
-    val hidden = ListGroup(stringResource(R.string.packing_hidden), R.drawable.ic_visibility_off, Tone.Primary, fold = fold(null))
+    fun add(section: PackingSection) = GroupAction(UiR.drawable.ic_add, stringResource(R.string.add_to_format, sectionName(section))) { event(PackingListEvent.Add(section)) }
+    val medicines = ListGroup(stringResource(R.string.packing_medicines), UiR.drawable.ic_medication, Tone.Primary, count(PackingGroup.MEDICINE), action = add(PackingSection.MEDICINE), fold = fold(PackingGroup.MEDICINE), emptyText = emptyText)
+    val supplements = ListGroup(stringResource(R.string.packing_supplements), UiR.drawable.ic_eco, Tone.Green, count(PackingGroup.SUPPLEMENT), action = add(PackingSection.SUPPLEMENT), fold = fold(PackingGroup.SUPPLEMENT), emptyText = emptyText)
+    val other = ListGroup(stringResource(R.string.packing_other), UiR.drawable.ic_box, Tone.Blue, count(PackingGroup.FAMILY), columns = 2, action = add(PackingSection.FAMILY), fold = fold(PackingGroup.FAMILY), emptyText = emptyText)
+    val travelDay = ListGroup(stringResource(R.string.packing_travel_day), UiR.drawable.ic_sun, Tone.Primary, count(PackingGroup.TRAVEL_DAY), fold = fold(PackingGroup.TRAVEL_DAY))
+    val hidden = ListGroup(stringResource(R.string.packing_hidden), UiR.drawable.ic_visibility_off, Tone.Primary, fold = fold(null))
     return remember(medicines, supplements, other, travelDay, hidden) {
         mapOf(
             PackingGroup.MEDICINE to medicines,

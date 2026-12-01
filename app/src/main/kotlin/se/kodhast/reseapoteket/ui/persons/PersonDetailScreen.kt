@@ -5,8 +5,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -44,7 +44,6 @@ import se.kodhast.ui.components.AppDivider
 import se.kodhast.ui.components.AppIconButton
 import se.kodhast.ui.components.AppMenuItem
 import se.kodhast.ui.components.DeleteAction
-import se.kodhast.ui.components.DeleteConfirmDialog
 import se.kodhast.ui.components.DetailHeader
 import se.kodhast.ui.components.EntityDetailScreen
 import se.kodhast.ui.components.IconButtonVariant
@@ -167,7 +166,6 @@ fun PersonDetailContent(
 @Composable
 private fun RegimenSection(config: RegimenKindConfig, regimens: List<Regimen>, onAdd: () -> Unit, onOpen: (Regimen) -> Unit, onDelete: (Regimen) -> Unit) {
     var expanded by rememberSaveable { mutableStateOf(true) }
-    var deleting by remember { mutableStateOf<Regimen?>(null) }
     AppCard {
         SectionFoldout(
             stringResource(config.title),
@@ -181,15 +179,14 @@ private fun RegimenSection(config: RegimenKindConfig, regimens: List<Regimen>, o
         ) {
             regimens.forEachIndexed { index, regimen ->
                 if (index > 0) AppDivider()
-                SwipeToDelete({ deleting = regimen }, shape = AppTheme.shapes.row) {
-                    // Ogenomskinlig, så att svepets bakgrund bara syns där raden dragits undan.
-                    RegimenRow(regimen, onClick = { onOpen(regimen) }, Modifier.clip(AppTheme.shapes.row).background(AppTheme.extendedColors.card))
+                key(regimen.id) {
+                    val action = DeleteAction(stringResource(R.string.delete_title_format, regimen.displayName), stringResource(config.editor.deleteMessage)) { onDelete(regimen) }
+                    SwipeToDelete(action, shape = AppTheme.shapes.row) {
+                        // Ogenomskinlig, så att svepets bakgrund bara syns där raden dragits undan.
+                        RegimenRow(regimen, onClick = { onOpen(regimen) }, Modifier.clip(AppTheme.shapes.row).background(AppTheme.extendedColors.card))
+                    }
                 }
             }
         }
-    }
-    deleting?.let { regimen ->
-        val action = DeleteAction(stringResource(R.string.delete_title_format, regimen.displayName), stringResource(config.editor.deleteMessage)) { onDelete(regimen) }
-        DeleteConfirmDialog(action, onDismiss = { deleting = null })
     }
 }

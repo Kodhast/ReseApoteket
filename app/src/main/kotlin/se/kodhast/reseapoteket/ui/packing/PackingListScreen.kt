@@ -235,7 +235,7 @@ private fun PackingRowView(row: PackingRow, onEvent: (PackingListEvent) -> Unit,
         )
         return
     }
-    SwipeToHide(onHide = { archive.archive(item.id, item.name) }, label = stringResource(R.string.packing_hide)) { swipe ->
+    SwipeToHide(onHide = { archive.archive(item.id, item.name) }, label = stringResource(R.string.packing_hide), icon = UiR.drawable.ic_visibility_off) { swipe ->
         CheckRow(
             item.name,
             item.checked,

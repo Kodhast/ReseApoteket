@@ -6,6 +6,7 @@ import se.kodhast.reseapoteket.R
 import se.kodhast.reseapoteket.core.model.MedicineForm
 import se.kodhast.reseapoteket.core.model.RegimenKind
 import se.kodhast.reseapoteket.ui.theme.Green
+import se.kodhast.ui.components.R as UiR
 import se.kodhast.ui.theme.Tone
 
 /**
@@ -30,7 +31,7 @@ data class RegimenKindConfig(
 
         private val MEDICINE = RegimenKindConfig(
             title = R.string.person_medicines_title,
-            icon = R.drawable.ic_medication,
+            icon = UiR.drawable.ic_medication,
             tone = Tone.Primary,
             none = R.string.person_medicines_none,
             add = R.string.person_medicines_add,
@@ -47,7 +48,7 @@ data class RegimenKindConfig(
 
         private val SUPPLEMENT = RegimenKindConfig(
             title = R.string.person_supplements_title,
-            icon = R.drawable.ic_eco,
+            icon = UiR.drawable.ic_eco,
             tone = Tone.Green,
             none = R.string.person_supplements_none,
             add = R.string.person_supplements_add,

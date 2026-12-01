@@ -65,6 +65,7 @@ import se.kodhast.ui.components.ExampleChips
 import se.kodhast.ui.components.InfoPill
 import se.kodhast.ui.components.LabeledGroup
 import se.kodhast.ui.components.NoteCard
+import se.kodhast.ui.components.R as UiR
 import se.kodhast.ui.components.Suggestion
 import se.kodhast.ui.components.SuggestionField
 import se.kodhast.ui.components.SwitchRow
@@ -301,7 +302,7 @@ fun RegimenEditContent(
                 error = nameError,
                 helper = stringResource(R.string.medicine_lookup_no_match).takeIf { lookup.noMatch }
             )
-            if (lookup.filled) InfoPill(stringResource(R.string.medicine_lookup_filled), tone = Tone.Blue, icon = R.drawable.ic_check)
+            if (lookup.filled) InfoPill(stringResource(R.string.medicine_lookup_filled), tone = Tone.Blue, icon = UiR.drawable.ic_check)
         } else {
             AppTextField(regimen.name, { onEvent(RegimenEditEvent.Name(it)) }, stringResource(R.string.name), error = nameError)
         }

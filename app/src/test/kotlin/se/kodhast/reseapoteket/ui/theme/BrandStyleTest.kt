@@ -16,6 +16,7 @@ import org.robolectric.annotation.Config
 import se.kodhast.reseapoteket.R
 import se.kodhast.ui.components.AppLoading
 import se.kodhast.ui.components.EmptyState
+import se.kodhast.ui.components.R as UiR
 import se.kodhast.ui.components.SectionHeader
 
 /** Kodhäst-igenkänningen (NFR-22): temat slår på bibliotekets delar, och startskärmens färger är appens. */
@@ -31,8 +32,8 @@ class BrandStyleTest {
     fun `fullstort tomt läge visar hästen, felvyn sin ikon (NFR-22)`() {
         rule.setContent {
             ReseApoteketTheme {
-                EmptyState(R.drawable.ic_family_items, "Inga familjeartiklar än", "Solkräm och plåster.")
-                EmptyState(R.drawable.ic_family_items, "Något gick fel", "Försök igen.", isError = true)
+                EmptyState(UiR.drawable.ic_family_items, "Inga familjeartiklar än", "Solkräm och plåster.")
+                EmptyState(UiR.drawable.ic_family_items, "Något gick fel", "Försök igen.", isError = true)
             }
         }
         rule.onAllNodesWithTag(EMPTY_STATE_MARK, useUnmergedTree = true).assertCountEquals(1)
@@ -43,7 +44,7 @@ class BrandStyleTest {
         rule.setContent {
             ReseApoteketTheme {
                 SectionHeader("Krämer och salvor")
-                SectionHeader("Recept", icon = R.drawable.ic_family_items)
+                SectionHeader("Recept", icon = UiR.drawable.ic_family_items)
             }
         }
         rule.onAllNodesWithTag(SECTION_DOTS, useUnmergedTree = true).assertCountEquals(1)

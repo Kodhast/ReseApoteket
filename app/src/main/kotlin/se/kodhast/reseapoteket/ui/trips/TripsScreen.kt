@@ -48,6 +48,7 @@ import se.kodhast.ui.components.EntityListScreen
 import se.kodhast.ui.components.InfoPill
 import se.kodhast.ui.components.ItemRow
 import se.kodhast.ui.components.ListArchive
+import se.kodhast.ui.components.R as UiR
 import se.kodhast.ui.components.SwipeToHide
 import se.kodhast.ui.components.collectAsListArchive
 import se.kodhast.ui.theme.Tone
@@ -117,7 +118,7 @@ fun TripsContent(
         title = stringResource(R.string.tab_trips),
         state = state,
         empty = EmptyContent(
-            icon = R.drawable.ic_luggage,
+            icon = UiR.drawable.ic_luggage,
             title = stringResource(R.string.trips_empty_title),
             message = stringResource(R.string.trips_empty_message)
         ),

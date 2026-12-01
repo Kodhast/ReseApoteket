@@ -19,7 +19,6 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
-import se.kodhast.reseapoteket.R
 import se.kodhast.reseapoteket.testing.captureLightAndDark
 import se.kodhast.ui.components.AppButton
 import se.kodhast.ui.components.AppCard
@@ -84,7 +83,7 @@ class ComponentsTest {
     fun `EmptyState - i en lista`() = captureLightAndDark("EmptyState_lista") {
         Box(Modifier.background(MaterialTheme.colorScheme.background)) {
             EmptyState(
-                icon = R.drawable.ic_luggage,
+                icon = UiR.drawable.ic_luggage,
                 title = "Inga resor än",
                 message = "Lägg till en resa så räknar appen ut vad ni ska packa.",
                 action = { AppButton("Lägg till resa", {}, Modifier.fillMaxWidth(), variant = ButtonVariant.Primary) }

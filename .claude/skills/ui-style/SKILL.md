@@ -83,8 +83,9 @@ Samma bekräftelser, samma ångra-snackbar, samma tomma tillstånd och samma fel
 ## Ikoner och emoji
 
 - **Emoji** i innehåll: personavatarer, firande, tomma tillstånd.
-- **Linjeikoner** i kontroller (knappar, navigation, sektionsikoner): `res/drawable/ic_*`, 24 dp
-  med 2 dp rundad linje i Material Symbols-rutnätet – samma uppsättning som mockupen. Aldrig emoji som
+- **Linjeikoner** i kontroller (knappar, navigation, sektionsikoner): android-ui:s
+  Lucide-uppsättning (`UiR.drawable.ic_*`, 24 dp, 2 dp rundad linje); bara domänikonerna (kräm, hygien,
+  appikonen) ligger i appens `res/drawable`, i samma linjestil. Aldrig emoji som
   knappikon.
 
 ## Tillgänglighet

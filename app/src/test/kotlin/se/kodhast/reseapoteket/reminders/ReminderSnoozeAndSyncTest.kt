@@ -23,7 +23,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
-import se.kodhast.reseapoteket.R
 import se.kodhast.reseapoteket.core.model.PackingItem
 import se.kodhast.reseapoteket.core.model.Person
 import se.kodhast.reseapoteket.core.model.Trip
@@ -34,6 +33,7 @@ import se.kodhast.reseapoteket.data.repository.DefaultPackingRepository
 import se.kodhast.reseapoteket.data.repository.DefaultPersonRepository
 import se.kodhast.reseapoteket.data.repository.DefaultTripRepository
 import se.kodhast.reseapoteket.testing.FakeDataStore
+import se.kodhast.ui.components.R as UiR
 
 /** "Senare" (PÅM-7) och att nästa genomgång följer ändringar medan appen syns (PÅM-6). */
 @RunWith(RobolectricTestRunner::class)
@@ -54,7 +54,7 @@ class ReminderSnoozeAndSyncTest {
     fun `Senare tar bort notisen och schemalägger samma påminnelse om en timme`() {
         val manager = context.getSystemService(NotificationManager::class.java)
         val id = ReminderNotifier.notificationId("gc/DAY_BEFORE/18:00")
-        manager.notify(id, NotificationCompat.Builder(context, ReminderNotifier.CHANNEL).setSmallIcon(R.drawable.ic_luggage).build())
+        manager.notify(id, NotificationCompat.Builder(context, ReminderNotifier.CHANNEL).setSmallIcon(UiR.drawable.ic_luggage).build())
         val intent = Intent(context, ReminderSnoozeReceiver::class.java)
             .putExtra(ReminderSnoozeReceiver.EXTRA_KEY, "gc/DAY_BEFORE/18:00")
         ReminderSnoozeReceiver().onReceive(context, intent)

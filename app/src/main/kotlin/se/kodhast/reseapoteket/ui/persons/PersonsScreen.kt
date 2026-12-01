@@ -31,6 +31,7 @@ import se.kodhast.ui.components.EmptyContent
 import se.kodhast.ui.components.EntityListScreen
 import se.kodhast.ui.components.ItemRow
 import se.kodhast.ui.components.ListArchive
+import se.kodhast.ui.components.R as UiR
 import se.kodhast.ui.components.SwipeToHide
 import se.kodhast.ui.components.collectAsListArchive
 
@@ -87,7 +88,7 @@ fun PersonsContent(
         title = stringResource(R.string.tab_persons),
         state = state,
         empty = EmptyContent(
-            icon = R.drawable.ic_person,
+            icon = UiR.drawable.ic_person,
             title = stringResource(R.string.persons_empty_title),
             message = stringResource(R.string.persons_empty_message)
         ),

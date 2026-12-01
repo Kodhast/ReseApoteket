@@ -66,6 +66,7 @@ import se.kodhast.ui.components.ListArchive
 import se.kodhast.ui.components.ListGroup
 import se.kodhast.ui.components.ListSubgroup
 import se.kodhast.ui.components.LoadErrorState
+import se.kodhast.ui.components.R as UiR
 import se.kodhast.ui.components.SectionHeader
 import se.kodhast.ui.components.ValueTile
 import se.kodhast.ui.testing.runEditScreenContract
@@ -79,7 +80,7 @@ class FramesTest {
     @get:Rule
     val rule = createComposeRule()
 
-    private val empty = EmptyContent(R.drawable.ic_family_items, "Inga familjeartiklar än", "Solkräm, plåster, febertermometer – saker hela familjen delar.")
+    private val empty = EmptyContent(UiR.drawable.ic_family_items, "Inga familjeartiklar än", "Solkräm, plåster, febertermometer – saker hela familjen delar.")
     private val add = AddAction("Lägg till", {})
     private val items = listOf("Solkräm" to "Krämer & salvor", "Hydrokortison 1 %" to "Krämer & salvor", "Plåster" to "Plåster & förband")
 
@@ -394,7 +395,7 @@ class FramesTest {
                 leading = { PersonAvatar("🦊", AppColors.person(0), size = AvatarSize.Large) }
             ) {
                 AppCard {
-                    SectionHeader("Recept", icon = R.drawable.ic_medication, count = "1")
+                    SectionHeader("Recept", icon = UiR.drawable.ic_medication, count = "1")
                     ItemRow("Levaxin 50 µg", subtitle = "1 tablett dagligen", navigates = true, onClick = {})
                 }
             }

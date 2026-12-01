@@ -38,6 +38,7 @@ import se.kodhast.ui.components.GroupFold
 import se.kodhast.ui.components.ListArchive
 import se.kodhast.ui.components.ListGroup
 import se.kodhast.ui.components.PausableRow
+import se.kodhast.ui.components.R as UiR
 import se.kodhast.ui.components.SwipeToHide
 import se.kodhast.ui.components.collectAsListArchive
 import se.kodhast.ui.theme.Tone
@@ -104,7 +105,7 @@ fun FamilyItemsContent(
         title = stringResource(R.string.tab_family_items),
         state = state,
         empty = EmptyContent(
-            icon = R.drawable.ic_family_items,
+            icon = UiR.drawable.ic_family_items,
             title = stringResource(R.string.family_items_empty_title),
             message = stringResource(R.string.family_items_empty_message),
             examples = examples
@@ -141,7 +142,7 @@ private fun categoryGroups(collapsed: Set<FamilyItemCategory>, onEvent: (FamilyI
             title,
             category.icon(),
             Tone.Blue,
-            action = GroupAction(R.drawable.ic_add, stringResource(R.string.add_to_format, title)) { add(category) },
+            action = GroupAction(UiR.drawable.ic_add, stringResource(R.string.add_to_format, title)) { add(category) },
             fold = GroupFold(category !in collapsed) { event(FamilyItemsEvent.ToggleCategory(category)) },
             emptyText = emptyText
         )

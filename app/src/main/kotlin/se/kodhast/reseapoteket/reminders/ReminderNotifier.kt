@@ -15,6 +15,7 @@ import kotlinx.datetime.daysUntil
 import se.kodhast.reseapoteket.R
 import se.kodhast.reseapoteket.core.engine.Reminder
 import se.kodhast.reseapoteket.core.engine.ReminderKind
+import se.kodhast.ui.components.R as UiR
 import se.kodhast.ui.components.canPostNotifications
 
 /**
@@ -87,12 +88,12 @@ class ReminderNotifier @Inject constructor(@ApplicationContext private val conte
     internal fun build(reminder: Reminder, id: Int): Notification {
         val text = context.resources.reminderText(reminder)
         val public = NotificationCompat.Builder(context, CHANNEL)
-            .setSmallIcon(R.drawable.ic_luggage)
+            .setSmallIcon(UiR.drawable.ic_luggage)
             .setContentTitle(context.getString(R.string.reminder_public_title))
             .setContentText(context.getString(R.string.reminder_public_text))
             .build()
         return NotificationCompat.Builder(context, CHANNEL)
-            .setSmallIcon(R.drawable.ic_luggage)
+            .setSmallIcon(UiR.drawable.ic_luggage)
             .setContentTitle(text.title)
             .setContentText(text.text)
             .setStyle(NotificationCompat.BigTextStyle().bigText(text.text))

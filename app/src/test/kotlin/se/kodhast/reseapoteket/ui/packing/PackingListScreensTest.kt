@@ -169,6 +169,8 @@ class PackingListScreensTest {
         assertEquals(listOf<ArchiveEvent>(ArchiveEvent.ToggleArchived), archive)
     }
 
+    // Hög skärm: listan är lat, och med 16 mellan sektionerna ryms inte alla tre tomma sektioner på standardskärmen.
+    @Config(qualifiers = "h1000dp")
     @Test
     fun `en tom packlista visar de tre sektionerna med plus och Räkna om (PAK-1)`() {
         val events = mutableListOf<PackingListEvent>()

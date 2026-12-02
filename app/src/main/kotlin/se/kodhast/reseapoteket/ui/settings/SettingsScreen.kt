@@ -57,10 +57,10 @@ import se.kodhast.ui.components.AccountRow
 import se.kodhast.ui.components.AppCard
 import se.kodhast.ui.components.AppDivider
 import se.kodhast.ui.components.AppSegmentedChoice
-import se.kodhast.ui.components.GroupLabel
 import se.kodhast.ui.components.ItemRow
 import se.kodhast.ui.components.QuantityStepper
 import se.kodhast.ui.components.SettingsCard
+import se.kodhast.ui.components.SettingsGroup
 import se.kodhast.ui.components.SettingsPage
 import se.kodhast.ui.components.SignOutRow
 import se.kodhast.ui.components.SwitchRow
@@ -229,72 +229,75 @@ fun SettingsContent(
 ) {
     SettingsPage(stringResource(R.string.tab_settings), modifier, onBack) {
         state.household?.let { household ->
-            GroupLabel(stringResource(R.string.settings_household))
-            SettingsCard(error = state.errorIn(SettingsSection.Household)) {
-                ItemRow(
-                    title = household.name.ifBlank { stringResource(R.string.settings_household) },
-                    subtitle = stringResource(R.string.settings_household_name),
-                    onClick = onEditHousehold,
-                    navigates = true
+            SettingsGroup(stringResource(R.string.settings_household)) {
+                SettingsCard(error = state.errorIn(SettingsSection.Household)) {
+                    ItemRow(
+                        title = household.name.ifBlank { stringResource(R.string.settings_household) },
+                        subtitle = stringResource(R.string.settings_household_name),
+                        onClick = onEditHousehold,
+                        navigates = true
+                    )
+                    AppDivider()
+                    ItemRow(
+                        title = stringResource(R.string.settings_margin_days),
+                        subtitle = stringResource(R.string.settings_margin_days_note),
+                        below = {
+                            QuantityStepper(
+                                household.marginDays,
+                                { onEvent(SettingsEvent.SetMarginDays(it)) },
+                                stringResource(R.string.settings_margin_days),
+                                range = HouseholdSettings.MARGIN_DAYS_RANGE
+                            )
+                        }
+                    )
+                }
+            }
+        }
+        SettingsGroup(stringResource(R.string.settings_packing)) {
+            AppCard {
+                SwitchRow(
+                    stringResource(R.string.settings_move_checked_last),
+                    state.moveCheckedLast,
+                    { onEvent(SettingsEvent.SetMoveCheckedLast(it)) },
+                    subtitle = stringResource(R.string.settings_move_checked_last_note)
                 )
-                AppDivider()
+            }
+        }
+        reminders?.let {
+            SettingsGroup(stringResource(R.string.reminders_title)) { it() }
+        }
+        SettingsGroup(stringResource(R.string.settings_appearance)) {
+            AppCard {
                 ItemRow(
-                    title = stringResource(R.string.settings_margin_days),
-                    subtitle = stringResource(R.string.settings_margin_days_note),
+                    title = stringResource(R.string.settings_theme),
                     below = {
-                        QuantityStepper(
-                            household.marginDays,
-                            { onEvent(SettingsEvent.SetMarginDays(it)) },
-                            stringResource(R.string.settings_margin_days),
-                            range = HouseholdSettings.MARGIN_DAYS_RANGE
+                        AppSegmentedChoice(
+                            options = THEME_OPTIONS.map { stringResource(it.second) },
+                            selectedIndex = THEME_OPTIONS.indexOfFirst { it.first == state.themeMode },
+                            onSelect = { onEvent(SettingsEvent.SetTheme(THEME_OPTIONS[it].first)) }
                         )
                     }
                 )
             }
         }
-        GroupLabel(stringResource(R.string.settings_packing))
-        AppCard {
-            SwitchRow(
-                stringResource(R.string.settings_move_checked_last),
-                state.moveCheckedLast,
-                { onEvent(SettingsEvent.SetMoveCheckedLast(it)) },
-                subtitle = stringResource(R.string.settings_move_checked_last_note)
-            )
-        }
-        reminders?.let {
-            GroupLabel(stringResource(R.string.reminders_title))
-            it()
-        }
-        GroupLabel(stringResource(R.string.settings_appearance))
-        AppCard {
-            ItemRow(
-                title = stringResource(R.string.settings_theme),
-                below = {
-                    AppSegmentedChoice(
-                        options = THEME_OPTIONS.map { stringResource(it.second) },
-                        selectedIndex = THEME_OPTIONS.indexOfFirst { it.first == state.themeMode },
-                        onSelect = { onEvent(SettingsEvent.SetTheme(THEME_OPTIONS[it].first)) }
-                    )
-                }
-            )
-        }
-        GroupLabel(stringResource(R.string.settings_data))
-        SettingsCard(error = state.errorIn(SettingsSection.Data)) {
-            ItemRow(
-                title = stringResource(R.string.settings_sync_title),
-                subtitle = stringResource(R.string.settings_sync_note)
-            )
-            ItemRow(
-                title = stringResource(R.string.settings_data_version),
-                subtitle = stringResource(R.string.settings_data_format, state.household?.schemaVersion ?: Schema.FIRST_VERSION, versionName)
-            )
-            AppDivider()
-            ItemRow(
-                title = stringResource(R.string.settings_export),
-                subtitle = stringResource(if (state.exporting) R.string.settings_export_busy else R.string.settings_export_note),
-                onClick = { onEvent(SettingsEvent.Export) }.takeUnless { state.exporting },
-                navigates = true
-            )
+        SettingsGroup(stringResource(R.string.settings_data)) {
+            SettingsCard(error = state.errorIn(SettingsSection.Data)) {
+                ItemRow(
+                    title = stringResource(R.string.settings_sync_title),
+                    subtitle = stringResource(R.string.settings_sync_note)
+                )
+                ItemRow(
+                    title = stringResource(R.string.settings_data_version),
+                    subtitle = stringResource(R.string.settings_data_format, state.household?.schemaVersion ?: Schema.FIRST_VERSION, versionName)
+                )
+                AppDivider()
+                ItemRow(
+                    title = stringResource(R.string.settings_export),
+                    subtitle = stringResource(if (state.exporting) R.string.settings_export_busy else R.string.settings_export_note),
+                    onClick = { onEvent(SettingsEvent.Export) }.takeUnless { state.exporting },
+                    navigates = true
+                )
+            }
         }
     }
 }

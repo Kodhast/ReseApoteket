@@ -17,7 +17,6 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isNotEnabled
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
-import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -170,6 +169,8 @@ class PackingListScreensTest {
         assertEquals(listOf<ArchiveEvent>(ArchiveEvent.ToggleArchived), archive)
     }
 
+    // Hög skärm: listan är lat, och med 16 mellan sektionerna ryms inte alla tre tomma sektioner på standardskärmen.
+    @Config(qualifiers = "h1000dp")
     @Test
     fun `en tom packlista visar de tre sektionerna med plus och Räkna om (PAK-1)`() {
         val events = mutableListOf<PackingListEvent>()
@@ -177,8 +178,7 @@ class PackingListScreensTest {
         listOf("Inget att packa än", "Mediciner", "Kosttillskott").forEach { rule.onNodeWithText(it).assertIsDisplayed() }
         rule.onNode(hasScrollAction()).performScrollToNode(hasText("Övrigt"))
         rule.onNodeWithContentDescription("Lägg till i Övrigt").assertIsDisplayed()
-        // Listan är lat och 16 dp mellan sektionerna räcker inte till alla tre på en gång: sektionernas tomtext kontrolleras i änden.
-        rule.onAllNodesWithText("Inget här än").onLast().assertIsDisplayed()
+        rule.onAllNodesWithText("Inget här än").assertCountEquals(3)
         rule.onNode(hasScrollAction()).performScrollToNode(hasText("Räkna om"))
         rule.onNodeWithText("Räkna om").performClick()
         assertEquals(listOf<PackingListEvent>(PackingListEvent.AskRecount), events)

@@ -4,152 +4,70 @@
 > Android/Kotlin · Compose (Material 3 Expressive) · Navigation 3 · MVVM · Hilt · Firestore · Firebase Auth.
 > Kravspecifikation: [KRAVLISTA.md](KRAVLISTA.md) · Arkitektur: [ARKITEKTUR.md](ARKITEKTUR.md) (ADR-001, väg C)
 
-Den här filen laddas automatiskt vid **varje** uppgift och gäller alltid, för alla
-ändringar, oavsett storlek. De detaljerade reglerna ligger som skills i
-`.claude/skills/` (i projekttrådar `<namn>`, eller `ReseApoteket:<namn>` när ett annat repo i tråden har en skill med samma namn) – den här filen är kontraktet som binder ihop dem.
+Filen gäller vid varje ändring. Detaljerna står i skills i `.claude/skills/` (i projekttrådar
+`<namn>`, eller `ReseApoteket:<namn>` vid krock med ett annat repo) och i pluginen `android:`.
 
-**Svarslängd:** håll chattsvar minimala. Inga sammanfattningar, ingen upprepning av vad
-som gjordes, inga rubriker/listor om inte nödvändigt. Kod, commits och PR-beskrivningar
-skrivs normalt.
+**Svarslängd:** håll chattsvar minimala – inga sammanfattningar, ingen upprepning av vad som gjordes, inga rubriker/listor om inte nödvändigt. Kod, commits och PR-beskrivningar skrivs normalt.
 
-**Ärliga svar:** säg emot när Mats har fel, och säg varför. Inget beröm för frågan, inga
-artighetsfraser, inga ursäkter, ingen utfyllnad. Säg vad som är osäkert eller inte kontrollerat.
-Ett nej mjukas inte upp.
+**Plan före kod bara för större ändringar** (nytt beteende, flera lager, datamodell, vägval): plan i
+ett issue och Mats ok ("kör" eller `plan-godkänd`). Små fixar och dokument direkt till PR med raden
+`Liten ändring: <varför>`. Osäker → större. Skill `android:arbetsregler`.
 
-**Plan före kod bara för större ändringar:** nytt beteende, flera lager, datamodell eller ett
-vägval → plan i ett issue och Mats ok ("kör" eller `plan-godkänd`). Små fixar och dokument går
-direkt till PR med raden `Liten ändring: <varför>`, och tråden mergar när CI är grön. Osäker →
-större. Skill `android:arbetsregler` är enda källan.
-
----
+**Modellval:** skill `android:ai-model-choice` (enda källan).
 
 ## De fem icke-förhandlingsbara reglerna
 
-Vid **varje** ändring ska du, innan du anser arbetet klart, gå igenom alla fem.
+Gå igenom alla fem innan arbetet är klart.
 
-### 1. Datasäkerhet – export/import får aldrig tappa data
-All data i Firestore ska överleva en `tools/db export → import`-rundtur, och appen ska
-tolerera okända fält och äldre `schemaVersion`. Nytt fält eller ny samling → default i
-`:core`-modellen, tolerant `DocCodec`, `firestore.rules`, samlingslistan i
-`tools/db/lib/collections.mjs` och rundturstest – i samma ändring.
-→ Skill: **data-safety-backup**. Krav: DAT-, BCK-serierna.
+1. **Datasäkerhet – export/import får aldrig tappa data.** Allt i Firestore överlever en
+   `tools/db export → import`-rundtur; appen tolererar okända fält och äldre `schemaVersion`. Nytt
+   fält eller ny samling → default i `:core`-modellen, tolerant `DocCodec`, `firestore.rules`,
+   `tools/db/lib/collections.mjs` och rundturstest i samma ändring. Skill **data-safety-backup**.
+2. **Tester på alla nivåer.** `:core`, ViewModel (Fake + Turbine), Robolectric, Roborazzi, rules
+   och rundtur mot emulatorn. Tester tas aldrig bort för att bli gröna; flaky tester är buggar.
+   Skill **testing-strategy**.
+3. **Kraven hålls aktuella.** Synligt beteende ändrat → [KRAVLISTA.md](KRAVLISTA.md) i samma PR
+   (nytt ID, ändrat behåller sitt, borttaget stryks). Skill **requirements-kravlista**.
+4. **Enhetligt och utan dubbelkod.** Varje elementtyp har exakt en komponent, varje
+   interaktionsmönster finns en gång, ingen kopierad logik i något lager – inte heller i tester,
+   byggfiler, CI-flöden och `tools/db`. Komposition (hjälpklasser, extensions, parametrar) före djupa
+   basklasser. Feature-kod anropar aldrig
+   Material 3 direkt och hårdkodar aldrig utseende; temat och android-ui ger färg, form, typografi och
+   `Spacing`. Behövs en variant: en parameter vars default bevarar dagens utseende, aldrig en kopia.
+   `UiConsistencyTest` och `cpdCheck` fäller bygget; undantag bara i `ui-allowlist.txt` med
+   motivering och Mats ok. Tabellerna: skills **shared-ui-components**, **ui-style**,
+   **firestore-data-layer**.
+5. **CI-budget.** En PR kostar högst ~8 Actions-minuter, plus instrumenttesterna när PR:en rör koden
+   de testar. Tester körs bara när deras kod ändrats. Inget lint eller release-bygge i PR-flödet utan
+   beslut. Skill **ci-budget** (enda källan för vad som körs när).
 
-### 2. Tester på alla nivåer
-Ingen beteendeändring utan tester på rätt nivå: `:core` (ren JUnit), ViewModel
-(Fake-repositories + Turbine), Compose via Robolectric i JVM, Roborazzi-skärmdumpar,
-rules- och rundturstester mot Firebase-emulatorn. Befintliga tester uppdateras, tas
-aldrig bort för att "bli gröna". **Flaky tester är buggar** – hitta grundorsaken och gör
-testet deterministiskt, kör aldrig bara om.
-→ Skill: **testing-strategy**. Krav: NFR-serien.
+## Mockup före ny GUI
 
-### 3. Kraven hålls aktuella
-Ändrar du synligt beteende uppdateras [KRAVLISTA.md](KRAVLISTA.md) i samma PR – nytt krav
-får nästa lediga ID, ändrat behåller sitt ID, borttaget stryks med `~~…~~ *(borttaget)*`.
-Gemensamma beteenden beskrivs en gång (NFR/NAV) och refereras. README följer med när
-funktionsomfånget ändras; `versionName` höjs i funktions-PR:en (se PR-flöde); själva releasen görs via skill **android:release**.
-→ Skill: **requirements-kravlista**.
-
-### 4. Enhetligt och utan dubbelkod
-**Samma typ av element ser likadant ut och beter sig likadant överallt, och varje sak
-finns på ett ställe.**
-
-- **Utseende:** varje elementtyp (knapp, kort, listrad, kryssrad, textfält, rubrik,
-  dialog, bottom sheet, pill, progress, tomt tillstånd, avatar, stepper …) har **exakt en**
-  komponent i `ui/components/`. Feature-kod anropar aldrig Material 3-komponenter direkt
-  och hårdkodar aldrig utseende (`Color(…)`, `RoundedCornerShape(…)`, `fontSize`,
-  `TextStyle`, literala dp för hörn/höjd). Färg, form, typografi och avstånd kommer från
-  temat: appens färger och Nunito i `ui/theme`, `AppTheme.shapes`/`.typography`/`.extendedColors`
-  och `Spacing` från biblioteket android-ui.
-- **Beteende:** varje interaktionsmönster finns **en gång**: listskärm (laddning, tomt,
-  fel, lista, lägg till) = `EntityListScreen`; redigering (validering, spara aktiveras
-  först när giltigt, "Släng ändringar?" vid bakåt, fel som snackbar) = `EntityEditScreen`
-  + `EditorState`; arkivera/dölj = `SwipeToHide` + `UndoSnackbar`; permanent radering =
-  alltid `ConfirmDialog`; felmeddelanden = `DataError.toMessage()`; skärmbyten =
-  `AppTransitions` (android-ui).
-- **Kod i alla lager:** ingen kopierad logik. Firestore via generisk
-  `FirestoreCollection<T>` + `DocCodec<T>`; listtillstånd via `asListUiState()`;
-  beräkningar och texter om mängder i `:core` (`PackingEngine`, `ReasonFormatter`).
-  Två ställen som gör samma sak → bryt ut *innan* det tredje dyker upp. Komposition
-  (hjälpklasser, extensions, parametrar) före djupa basklasser. Gäller även tester,
-  byggfiler, CI-flöden och `tools/db`.
-- **Behövs en variant?** Utöka den delade delen med en parameter vars default bevarar
-  nuvarande utseende och beteende. Aldrig en lokal kopia. Ny elementtyp/nytt mönster →
-  ny delad del med test, skärmdump och plats i `ComponentGallery`.
-- **Kontrolleras automatiskt:** hooken `regel4-check` ger besked direkt efter varje
-  filändring; `UiConsistencyTest` (Konsist) och `cpdCheck` (copy-paste-detektor) fäller
-  bygget. Förbjudna mönster finns i en fil (`ui-forbidden.txt`), undantag bara via
-  `ui-allowlist.txt` med motivering och användarens ok i PR:en.
-- **Gäller även dokumentationen:** varje regeltabell står i en skill; andra filer länkar.
-
-→ Skills: **shared-ui-components**, **ui-style**, **firestore-data-layer**.
-
-### 5. CI-budget
-En PR får inte kosta mer än ~8 Actions-minuter, plus instrumenttesterna på Android-emulator
-när PR:en rör koden de testar (användarens beslut) – release kör dem inte igen för samma kod.
-Inget lint eller release-bygge i PR-flödet utan uttryckligt beslut; de körs på begäran,
-veckovis och vid release. Nya beroenden eller moduler får inte fördubbla byggtiden – ange effekten i PR:en.
-
-**Tester körs bara när koden de testar har ändrats.** Ett snabbt jobb avgör utifrån ändrade
-sökvägar vilka testjobb som körs; Gradles build cache hoppar dessutom över oförändrade
-testtasks. På `master` körs allt utom instrumenttesterna, eller bara dokumentkontrollerna när
-merge-commiten har samma träd som en grön PR; dokumentkontrollerna (skill-tabeller mot kod
-och workflow, länkar, regel 4-kontrollen) körs alltid. Att slippa köra ett test är aldrig ett skäl att
-inte skriva det.
-→ Skill: **ci-budget** – enda källan för vad som körs när; kontrolleras mot `android.yml`.
-
-## Processregel: mockup före ny GUI (skill **android:mockup**)
-
-Utvecklingen sker mest från telefonen, och en release för att "se hur det blev" är dyr.
-
-- Ny skärm, ny delad komponent eller tydligt ändrat utseende/beteende → visa först en
-  **mockup** för användaren (Design-canvas-artifact, jfr B/C-jämförelsen
-  https://claude.ai/artifact/6P25x1LRrkPBcF9BFqzi7p) och vänta på ok innan koden skrivs.
-- Mockupen startar från mallen med komponent- och beteendearket och byggs av
-  **katalogens komponenter och mönster** (regel 4), i appens designspråk, med riktiga svenska texter och realistisk data. Öppen fråga → två
-  varianter sida vid sida. Något som saknas i katalogen märks "NY KOMPONENT".
-- Länken läggs i issuet under rubriken **Design**.
-- I PR:en visas resultatet med **Roborazzi-skärmdumpar** (ljust + mörkt) bredvid mockupen.
-- Tumregel: syns förändringen i en tumnagel → mockup först. Padding, ordval eller
-  ikonbyte → skärmdumpsdiffen i PR:en räcker.
-
-→ Skills: **android-projekt** (mallens länk, data, skärmdumpar), **ui-style**, **android:refine-issue**,
-**android:implement-issue** och pluginens **android:mockup**.
+Ny skärm, ny delad komponent eller tydligt ändrat utseende → mockup först och Mats ok innan kod.
+Länken under **Design** i issuet, Roborazzi-skärmdumpar bredvid i PR:en. Skills **android:mockup**
+och **android-projekt** (mallens länk, data).
 
 ## Innan du skriver ny kod
 
-1. **Sök efter befintligt mönster.** Komponent, ram, `FirestoreCollection`,
-   `EditorState`, formatterare, use case eller testhjälpare – finns det, använd det.
-   `Grep` i `ui/components/`, `ui/common/`, `data/common/`, `data/firestore/` och `core/` först.
-2. **Följ arkitekturen** även om en genväg vore enklare: MVVM, `StateFlow<UiState>`,
-   sealed events, repository som single source of truth, Hilt-DI, fel mappas i datalagret.
-3. **Svenska** i allt användarvänt (UI-strängar i `strings.xml`, återkommande texter en
-   gång); kod och identifierare på engelska; commit-meddelanden får vara svenska.
-4. **Integritet:** recept är hälsodata. Logga aldrig innehåll eller PII, checka aldrig
-   in nycklar (`google-services.json`, `*.jks`, service accounts). → skill
-   **data-privacy-security**.
+1. **Sök efter befintligt mönster** i `ui/components/`, `ui/common/`, `data/common/`,
+   `data/firestore/` och `core/` – finns det, använd det.
+2. **Följ arkitekturen:** MVVM, `StateFlow<UiState>`, sealed events, repository som enda sanning,
+   Hilt, fel mappas i datalagret.
+3. **Svenska** i allt användarvänt (`strings.xml`); kod och identifierare på engelska;
+   commit-meddelanden får vara svenska.
+4. **Integritet:** recept är hälsodata. Logga aldrig innehåll eller PII, checka aldrig in nycklar.
+   Skill **data-privacy-security**.
 
-## Innan du anser dig klar (slutkontroll)
+## Innan du är klar
 
-- [ ] **Datasäkerhet:** nya/ändrade fält i modell, codec, rules, samlingslista och rundturstest. (1)
-- [ ] **Tester:** tillagda/uppdaterade på alla berörda nivåer; kontraktstester för skärmar som använder ramarna. (2)
-- [ ] **Krav:** KRAVLISTA.md (och ev. README/version) speglar ändringen. (3)
-- [ ] **Enhetligt:** inga råa M3-komponenter, egna interaktionsmönster, hårdkodade stilvärden eller kopierad logik; `UiConsistencyTest` och `cpdCheck` gröna. (4)
-- [ ] **CI-budget:** inga nya dyra steg i PR-flödet; byggtidseffekt angiven vid nya beroenden. (5)
-- [ ] **GUI:** mockup godkänd och skärmdumpar bifogade i PR:en.
-- [ ] **Granskning:** agenten `android:granskare` och `/code-review` har körts på diffen – och igen på rättningarna efter dem (skill **android:arbetsflode** → Granska i rundor).
+De fem reglerna och mockupen gås igenom; agenten `android:granskare` och `/code-review` körs på
+diffen och igen på rättningarna (skill **android:arbetsflode** → Granska i rundor).
 
 ## PR-flöde
 
-Stommen – en PR i taget, merge kontrollerad via GitHub, granskning i rundor, en push, bevakning
-till merge, rött CI – står i skill **android:arbetsflode**; Android-delen i
-**android:implement-issue**, när plan och ok krävs i **android:arbetsregler**. PR:er går mot
-`master`. En PR som ändrar appens beteende höjer versionen i samma ändring (`version.properties`,
-README:s versionshistorik; skill **android:release** → Versionshöjning); själva releasen bara på
-uttrycklig begäran.
-
-**Modellval** för sessionen och varje agent: skill **android:ai-model-choice** (enda källan) –
-Opus 5.5 som standard, Fable 5.2 bara med skäl och medium eller high effort. Agenterna:
-[.claude/README.md](.claude/README.md) → Modellval.
+Stommen står i **android:arbetsflode**, Android-delen i **android:implement-issue**. PR:er mot
+`master`, en i taget. En PR som ändrar appens beteende höjer versionen (`version.properties`,
+README:s versionshistorik; **android:release** → Versionshöjning). Release bara på uttrycklig begäran.
 
 ## Bygg & test
 
@@ -159,14 +77,13 @@ Opus 5.5 som standard, Fable 5.2 bara med skäl och medium eller high effort. Ag
 ./gradlew :app:verifyRoborazziDebug     # jämför skärmdumpar mot referenser
 ./gradlew :app:recordRoborazziDebug     # spela in referenser (bara vid avsiktlig designändring)
 ./gradlew cpdCheck                      # copy-paste-detektor
-./gradlew spotlessApply                 # kodstil (ktlint + compose-rules), före push – inte i CI
+./gradlew spotlessApply                 # kodstil, före push – inte i CI
 ./gradlew :app:compileDebugKotlin       # kompilera
 node tools/db/stats.mjs                 # databasöversikt (kräver FIREBASE_SERVICE_ACCOUNT)
 node tools/db/query.mjs persons         # läs en samling
 ```
 
-Kör det du ändrat lokalt innan varje push – även i fjärr-/telefonsessioner (skill
-**testing-strategy**, "Innan du anser dig klar"). Kommandona gäller även i Android Studio.
+Kör det du ändrat lokalt före varje push.
 
 ## Arkitektur i korthet
 
@@ -175,30 +92,19 @@ Compose → ViewModel (StateFlow<UiState>) → Repository → FirestoreCollectio
                                                          ↑ DocCodec<T> i :core
 ```
 
-`:core` är ren Kotlin/JVM (modeller, codecs, `PackingEngine`); `:app` är Android-appen.
-Utseende och gemensamt beteende finns bara i android-ui, `ui/theme`, `ui/components` och `ui/common`;
-Firestore bara i `data/firestore`; felmappning en gång i `data/common`. Paketträd,
-dataflöde och datamodell står i [ARKITEKTUR.md](ARKITEKTUR.md) (enda källan).
+`:core` är ren Kotlin/JVM (modeller, codecs, `PackingEngine`); `:app` är appen. Paketträd, dataflöde
+och datamodell: [ARKITEKTUR.md](ARKITEKTUR.md) (enda källan).
 
-## Databasåtkomst från sessionen
+## Databasen
 
-Läs med `tools/db` (skill **db-access**, agent **reseapoteket-db-inspektor**). Kräver miljövariabeln
-`FIREBASE_SERVICE_ACCOUNT` i Claude-miljöns inställningar – be aldrig användaren klistra
-in en nyckel i chatten. Skrivningar bara på uttrycklig begäran via `import.mjs`/`migrate.mjs`.
+Läs med `tools/db` (skill **db-access**, agent **reseapoteket-db-inspektor**). Kräver
+`FIREBASE_SERVICE_ACCOUNT` i miljön – be aldrig Mats klistra in en nyckel. Skrivningar bara på
+uttrycklig begäran.
 
 ## Agenter och skills
 
-Agenterna (`reseapoteket-db-inspektor` och pluginens `android:granskare`, `android:ci-doktor`,
-`android:testskrivare`) och alla skills, med när de används, listas i [.claude/README.md](.claude/README.md).
+Listade med när de används i [.claude/README.md](.claude/README.md). Agenterna svarar bara med
+kortrapporten i sin fil.
 
-**Kortrapport:** agenternas svar hamnar i huvudsessionens kontext och kostar där. Granskaren och
-CI-doktorn svarar bara med mallen i sin fil – inga referat av det de läst, ingen upprepning av
-uppdraget, högst ~15 rader om inte fynden kräver mer.
-
-## Lång session
-
-Vid komprimering av sammanhanget: behåll listan över ändrade filer, issue- och PR-nummer,
-testkommandon som körts med resultat, och öppna ❌ från granskningen.
-
-> Reglerna gäller både i Claude-appen på telefonen och i Claude i Android Studio – båda
-> läser denna fil och `.claude/`.
+**Lång session:** vid komprimering behålls ändrade filer, issue- och PR-nummer, körda
+testkommandon med resultat och öppna ❌ från granskningen.

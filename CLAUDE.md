@@ -7,7 +7,7 @@
 Filen gäller vid varje ändring. Detaljerna står i skills i `.claude/skills/` (i projekttrådar
 `<namn>`, eller `ReseApoteket:<namn>` vid krock med ett annat repo) och i pluginen `android:`.
 
-**Svarslängd:** håll chattsvar minimala. Kod, commits och PR-beskrivningar skrivs normalt.
+**Svarslängd:** håll chattsvar minimala – inga sammanfattningar, ingen upprepning av vad som gjordes, inga rubriker/listor om inte nödvändigt. Kod, commits och PR-beskrivningar skrivs normalt.
 
 **Plan före kod bara för större ändringar** (nytt beteende, flera lager, datamodell, vägval): plan i
 ett issue och Mats ok ("kör" eller `plan-godkänd`). Små fixar och dokument direkt till PR med raden

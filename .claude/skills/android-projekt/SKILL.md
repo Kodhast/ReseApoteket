@@ -1,6 +1,6 @@
 ---
 name: android-projekt
-description: "ReseApotekets anpassningar av pluginens android:-skills; ladda alltid tillsammans med en android:-skill, den går före pluginens råd. Täcker klasser och mönster, avvikelser från pluginen, Gradle, inloggning med hushåll, a11y, mockupens mall, issue till PR (lager, agenter, commit-områden) och releasens repodelar (version.properties, release.yml, rules, läkemedelslistan, schemaVersion). Trigger-ord: Compose, ViewModel, Hilt, Gradle, hushåll, google-services, manifest, mockup, ny skärm, issue, kör #N, PR, commit, granskning, release, ny version, bygg APK."
+description: "ReseApotekets anpassningar av pluginens android:-skills. Ladda alltid när kod, en skärm, en flik eller en komponent i ReseApoteket planeras eller ändras, tillsammans med andra skills – den går före pluginens råd. Täcker klasser och mönster, Gradle, inloggning med hushåll, a11y, mockupens mall, issue till PR (lager, agenter, commit-områden) och releasens repodelar (version.properties, release.yml, rules, läkemedelslistan, schemaVersion). Trigger-ord: flik, knapp, ny skärm, ny komponent, navigering, Compose, ViewModel, hushåll, mockup, issue, kör #N, PR, release, bygg APK."
 ---
 
 # Android i ReseApoteket

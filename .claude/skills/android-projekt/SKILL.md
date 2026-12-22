@@ -221,10 +221,10 @@ avsnittet Mockup här och `ui-style`; beräkningar → `packing-engine`.
 - **Versionsfilen** är `version.properties` (`versionCode`, `versionName`) i roten, utanför
   CI-filtren; README:s rad står under "Versionshistorik". Båda höjs i funktions-PR:en.
 - **Workflow:** `release.yml` (owner `Kodhast`, repo `ReseApoteket`), jobben:
-  - `gate` (sekunder): commiten ligger på `master`, versionen är `versionName` i
+  - `gate` (sekunder, plus väntan på CI): commiten ligger på `master`, versionen är `versionName` i
     `version.properties`, taggen finns inte, secrets finns och `ci-ok` är grönt på commiten –
     master-pushen har kört alla tester, `cpdCheck`, rules-tester och dokumentkontroller, och de
-    körs inte om. Starta releasen först när CI på `master` är klart, annars stoppar `gate` den.
+    körs inte om. Pågår CI på `master` väntar `gate`, högst 15 minuter.
   - `build`: lint och det signerade, minifierade bygget i en Gradle-körning, parallellt med
   - `instrumented` (`instrumented.yml`): hoppas över när sökvägarna i filtret `instrumented` är
     oförändrade sedan en PR-commit där de var gröna (pluginens `checks/instrumented-paths.mjs`).

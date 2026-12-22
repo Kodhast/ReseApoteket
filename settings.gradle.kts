@@ -1,8 +1,11 @@
 pluginManagement {
     repositories {
         google()
-        mavenCentral()
+        // Googles spegel av Maven Central först: Central svarar ofta 429 i CI. Central ligger kvar sist,
+        // för versioner som spegeln inte har än.
+        maven("https://maven-central.storage-download.googleapis.com/maven2/")
         gradlePluginPortal()
+        mavenCentral()
     }
 }
 
@@ -10,7 +13,7 @@ dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
         google()
-        mavenCentral()
+        maven("https://maven-central.storage-download.googleapis.com/maven2/")
         // Komponentbiblioteket android-ui (skill android:android-gradle-logic → GitHub Packages).
         // exclusiveContent: se.kodhast.ui hämtas bara härifrån. Annars frågas Maven Central först,
         // och en 429 därifrån fäller bygget innan GitHub Packages ens prövas.
@@ -28,6 +31,7 @@ dependencyResolutionManagement {
             }
             filter { includeGroup("se.kodhast.ui") }
         }
+        mavenCentral()
     }
 }
 

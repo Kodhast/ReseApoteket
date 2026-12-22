@@ -100,7 +100,7 @@ den – den hör bara hemma i miljöns inställningar och i GitHub-secrets.
 **Nätverk** – tillåt dessa värdar:
 `firestore.googleapis.com`, `oauth2.googleapis.com`, `www.googleapis.com`,
 `registry.npmjs.org`, `dl.google.com`, `maven.google.com`, `services.gradle.org`,
-`plugins.gradle.org`, `repo.maven.apache.org`, `maven.pkg.github.com`.
+`plugins.gradle.org`, `maven-central.storage-download.googleapis.com`, `repo.maven.apache.org`, `maven.pkg.github.com`.
 
 ### Läsa databasen från sessionen
 1. Skapa en läsnyckel (rollen **Cloud Datastore Viewer**, Firebase-setup steg 3) och lägg den

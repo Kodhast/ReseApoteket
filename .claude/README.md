@@ -21,13 +21,8 @@ Från pluginen (generella, läser ReseApotekets delar ur repot):
 
 ## Modellval
 
-Modellen väljs efter uppgiftens komplexitet – för sessionen och för varje agent. **Opus är
-standard.** Frontmatterns modell är agentens standard; huvudsessionen anger `model` när
-agenten startas, efter uppgiften. Sessionen byter själv via `/model`, eller låter en billigare
-agent ta rutindelarna.
-
-Vilken modell som tar vad, och kostnadsspärrarna för Fable 5.2, står i skill
-`android:ai-model-choice` (pluginen) – Opus 5.6 är standard.
+Skill `android:ai-model-choice` (pluginen) är enda källan. Agenternas standard är frontmatterns
+`model` och `effort`.
 
 ## Skills (`.claude/skills/`)
 

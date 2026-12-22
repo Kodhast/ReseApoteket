@@ -209,12 +209,12 @@ avsnittet Mockup här och `ui-style`; beräkningar → `packing-engine`.
   |---|---|---|
   | huvudsessionen | implementationen – skärmar, komponenter, datamodell, codecs, rules, CI | Opus · medium; datamodell, rules, migrering och backup-kedjan minst Opus · high |
   | `android:testskrivare` | tester när tre eller fler nivåer berörs | Sonnet · medium |
-  | `android:granskare` | granskningsrundorna, alltid med | sessionens modell (Opus) · medium |
+  | `android:granskare` | granskningsrundorna, alltid med | Opus · medium |
   | `android:ci-doktor` | rött CI – startas vid behov, anges inte i förväg | Sonnet · medium |
   | `reseapoteket-db-inspektor` | faktisk data, bara läsning – anges när issuet kräver det | Haiku · low |
 
-  Minst två rader: huvudsessionen och `android:granskare`. Modellen följer tabellen i
-  `android:refine-issue`; standarden ovan är agentens frontmatter (granskaren ärver sessionens modell).
+  Minst två rader: huvudsessionen och `android:granskare`. Modellen följer skill
+  `android:ai-model-choice`; standarden ovan är agentens frontmatter.
 
 ## Release (android:release)
 

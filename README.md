@@ -170,7 +170,7 @@ chatten (skill [`data-privacy-security`](.claude/skills/data-privacy-security/SK
    npx --prefix tools/db firebase deploy --only firestore:rules,firestore:indexes --project reseapoteket
    ```
 
-**Testa reglerna lokalt** (kräver Java 21; startar Firebase-emulatorn med ett demo-projekt och rör
+**Testa reglerna lokalt** (kräver Java 25; startar Firebase-emulatorn med ett demo-projekt och rör
 aldrig den riktiga databasen):
 ```bash
 npm ci --prefix tools/db

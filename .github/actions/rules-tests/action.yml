@@ -1,6 +1,6 @@
 name: Rules- och rundturstester
 description: >-
-  Node 22, Java 21 och tools/db:s tester mot Firebase-emulatorn med ett demo-projekt – inga
+  Node 24, Java 25 och tools/db:s tester mot Firebase-emulatorn med ett demo-projekt – inga
   riktiga Firebase-hemligheter (skill data-safety-backup). Kräver att repot redan är utcheckat.
 
 runs:
@@ -8,11 +8,11 @@ runs:
   steps:
     - uses: ./.github/actions/setup-tools-db
 
-    - name: Java 21 (firebase-tools 15 kräver minst 21 för emulatorn)
+    - name: Java 25 (firebase-tools 16 kräver minst 25 för emulatorn)
       uses: actions/setup-java@v4
       with:
         distribution: temurin
-        java-version: '21'
+        java-version: '25'
 
     - name: Cache för Firebase-emulatorn
       uses: actions/cache@v4
